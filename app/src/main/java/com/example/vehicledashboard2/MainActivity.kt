@@ -51,7 +51,6 @@ class MainActivity : AppCompatActivity() {
 
             Log.d("VehicleDashboard", "Property manager created")
             requestCarPermissions()
-            registerVehicleProperties()
         } else {
             Log.e("VehicleDashboard", "Car Service connection failed")
         }
@@ -75,6 +74,7 @@ class MainActivity : AppCompatActivity() {
 
             // Permissions already granted
             readVehicleProperties()
+            registerVehicleProperties()
         }
     }
 
@@ -104,6 +104,7 @@ class MainActivity : AppCompatActivity() {
                 )
 
                 readVehicleProperties()
+                registerVehicleProperties()
 
             } else {
 
@@ -405,7 +406,9 @@ class MainActivity : AppCompatActivity() {
                     val fuelLevelMl =
                         (value.value as Number).toFloat()
 
-                    updateFuelPercentage(fuelLevelMl)
+                    runOnUiThread {
+                        updateFuelPercentage(fuelLevelMl)
+                    }
 
                     Log.d(
                         "VehicleDashboard",
