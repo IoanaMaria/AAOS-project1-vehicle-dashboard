@@ -63,5 +63,5 @@ The following permissions are declared in the AndroidManifest.xml:
 - Clone the repository: git clone YOUR_REPOSITORY_URL
 - Open the project in Android Studio.
 - Select an Android Automotive emulator or compatible AAOS device.
-- Build and run the application.
+- Sync Gradle, build and run the application.
 - Grant the required vehicle permissions when requested.
